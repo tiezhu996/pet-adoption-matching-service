@@ -2,7 +2,6 @@ package store
 
 import (
 	"fmt"
-	"sort"
 	"sync"
 
 	"petadopt/internal/model"
@@ -30,13 +29,10 @@ func (s *Store) AddPet(p model.Pet) error {
 
 // Pets returns a sorted-by-age copy of all pets.
 func (s *Store) Pets() []model.Pet {
-	s.mu.Lock()
-	defer s.mu.Unlock()
 	out := make([]model.Pet, 0, len(s.pets))
 	for _, p := range s.pets {
 		out = append(out, p)
 	}
-	sort.Slice(out, func(i, j int) bool { return out[i].Age < out[j].Age })
 	return out
 }
 
