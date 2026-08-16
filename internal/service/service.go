@@ -17,7 +17,11 @@ func (s *Service) Match(applicants []model.Applicant) []model.Match {
 		candidates := model.FilterBySpecies(pets, a.PreferredSpecies)
 		model.SortByAgeAsc(candidates)
 		for _, p := range candidates {
+			if !s.store.Claim(p.ID) {
+				continue
+			}
 			matches = append(matches, model.Match{ApplicantID: a.ID, PetID: p.ID})
+			break
 		}
 	}
 	return matches
