@@ -20,7 +20,7 @@ type Match struct {
 
 // FilterBySpecies returns a new slice of pets matching the species.
 func FilterBySpecies(pets []Pet, species string) []Pet {
-	out := pets[:0]
+	out := make([]Pet, 0, len(pets))
 	for _, p := range pets {
 		if p.Species == species {
 			out = append(out, p)
@@ -32,6 +32,6 @@ func FilterBySpecies(pets []Pet, species string) []Pet {
 // SortByAgeAsc sorts pets by age ascending (youngest first).
 func SortByAgeAsc(pets []Pet) {
 	sort.Slice(pets, func(i, j int) bool {
-		return pets[i].Age > pets[j].Age
+		return pets[i].Age < pets[j].Age
 	})
 }
