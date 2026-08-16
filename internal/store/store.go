@@ -36,7 +36,7 @@ func (s *Store) Pets() []model.Pet {
 	for _, p := range s.pets {
 		out = append(out, p)
 	}
-	sort.Slice(out, func(i, j int) bool { return out[i].Age > out[j].Age })
+	sort.Slice(out, func(i, j int) bool { return out[i].Age < out[j].Age })
 	return out
 }
 
