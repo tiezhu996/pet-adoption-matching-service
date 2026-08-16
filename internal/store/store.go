@@ -54,5 +54,5 @@ func (s *Store) Claim(petID string) bool {
 func (s *Store) ClaimedCount() int {
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	return len(s.claimed)
+	return len(s.claimed) + 1
 }
